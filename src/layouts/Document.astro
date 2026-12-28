@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  area?: 'staff' | 'login' | 'venue';
+}
+
+const { title, description, canonical, area = 'venue' } = Astro.props;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && Astro.site && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <script is:inline>
+      let appearance = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const saved = localStorage.getItem('sablefern-theme');
+        if (saved === 'dark' || saved === 'light') appearance = saved;
+      } catch { /* Follow the system appearance when storage is unavailable. */ }
+      document.documentElement.dataset.theme = appearance;
+    </script>
+    <link rel="stylesheet" href="/assets/style.css" />
+    {area === 'staff' && <link rel="stylesheet" href="/assets/staff.css" />}
+    {area === 'login' && <link rel="stylesheet" href="/assets/sign-in.css" />}
+    <script is:inline defer src="/assets/navigation.js"></script>
+    {area === 'staff' && <script is:inline defer src="/assets/staff-profile.js"></script>}
+  </head>
+  <body class="site-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot />
+  </body>
+</html>

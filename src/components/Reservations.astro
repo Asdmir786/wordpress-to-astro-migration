@@ -1,0 +1,92 @@
+---
+import { photos, type PageContent } from '../editor/content';
+import { venuePath, type PreviewMode } from '../venue/navigation';
+import copy from '../venue/page-copy.json';
+
+interface Props {
+  content: PageContent;
+  preview?: PreviewMode;
+}
+const { content: { title, excerpt, photo }, preview } = Astro.props;
+---
+<div class="shell reservation-page">
+  <header class="reservation-intro">
+    <h1>{title}</h1>
+    <p>{excerpt}</p>
+  </header>
+  <div class="reservation-layout">
+    <div class="reservation-card">
+      <form aria-describedby="request-note" action="/api/reservations" method="post" id="booking-form">
+        <h2>Request a date</h2>
+        <div class="booking-fields booking-details">
+          <label class="field-wide">
+            <span>Reservation type</span>
+            <select name="event" required>
+              <option value="" disabled selected>Choose a gathering</option>
+              <option value="retreat">Team retreat</option>
+              <option value="celebration">Private celebration</option>
+              <option value="workshop">Workshop</option>
+            </select>
+          </label>
+          <label>
+            <span>Preferred date</span>
+            <input name="date" required type="date" />
+          </label>
+          <label>
+            <span>Group size</span>
+            <select name="guestCount" required>
+              <option value="" disabled selected>Choose a size</option>
+              <option value="12">Up to 12 guests</option>
+              <option value="24">Up to 24 guests</option>
+              <option value="48">Up to 48 guests</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="booking-contact">
+          <legend>Contact details</legend>
+          <div class="booking-fields">
+            <label class="field-wide">
+              <span>Full name</span>
+              <input autocomplete="off" maxlength="90" name="guestName" required type="text" />
+            </label>
+            <label>
+              <span>Email address</span>
+              <input aria-describedby="email-hint" autocomplete="off" maxlength="120" name="guestEmail" required type="email" />
+              <small class="email-hint" id="email-hint">Use an address ending in .test.</small>
+            </label>
+            <label>
+              <span>Phone number</span>
+              <input autocomplete="off" maxlength="24" name="guestPhone" required type="tel" />
+            </label>
+          </div>
+        </fieldset>
+        <p class="booking-error" data-booking-error hidden id="booking-error" role="alert" tabindex="-1"></p>
+        <div class="booking-actions">
+          <button class="button booking-submit" type="submit" disabled={!!preview}><span data-submit-label>Send reservation request</span> <span aria-hidden="true" class="forward-mark"></span></button>
+          <p class="form-note" id="request-note">{preview ? 'Submissions are paused in this preview.' : 'The team will confirm availability separately.'}</p>
+        </div>
+      </form>
+      <div aria-atomic="true" class="result-announcement sr-only" data-booking-announcement role="status"></div>
+      <div class="booking-result" data-booking-result hidden tabindex="-1">
+        <h2>Request received</h2>
+        <p>Keep this reference. The team will confirm availability separately.</p>
+        <dl class="booking-summary">
+          <div><dt>Gathering</dt><dd data-request-event></dd></div>
+          <div><dt>Preferred date</dt><dd data-request-date></dd></div>
+          <div><dt>Group size</dt><dd data-request-size></dd></div>
+        </dl>
+        <p class="booking-reference"><span>Reservation reference</span><strong data-reference></strong></p>
+      </div>
+    </div>
+    <aside aria-labelledby="before-you-request" class="reservation-aside">
+      {photo && <img alt={photo === 'terrace' ? 'A table on the terrace at Sablefern House' : photos[photo].alt}
+        decoding="async" height="1024" loading="lazy" src={'/assets/' + photo + '.webp'} width="1536" />}
+      <div>
+        <h2 id="before-you-request">After you request</h2>
+        <div class="site-prose"><p>{copy.reservations[0].body}</p></div>
+        <a class="text-link" href={venuePath('plan-your-visit', preview)}>Plan your visit <span aria-hidden="true" class="forward-mark"></span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+<script is:inline defer src="/assets/reservations.js"></script>

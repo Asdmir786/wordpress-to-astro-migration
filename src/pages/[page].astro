@@ -1,0 +1,14 @@
+---
+import Venue from '../components/Venue.astro';
+import { navigation } from '../venue/navigation';
+import { getPublished } from '../server/editor';
+const content = await getPublished();
+
+export function getStaticPaths() {
+  return (Object.keys(navigation) as (keyof typeof navigation)[]).map(page => ({
+    params: { page },
+    props: { page },
+  }));
+}
+---
+<Venue page={Astro.props.page} content={content} />

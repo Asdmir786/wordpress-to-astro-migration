@@ -1,0 +1,17 @@
+---
+import Venue from '../../components/Venue.astro';
+import { getDraft, getPublished } from '../../server/editor';
+import { readSession } from '../../server/session';
+import { isVenuePage } from '../../venue/navigation';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'self'");
+const session = readSession(Astro.cookies);
+if (!session || session.role === 'guest') return Astro.redirect('/login/?next=/staff/editor/');
+const page = Astro.url.searchParams.get('page') || 'home';
+if (!isVenuePage(page)) return new Response('Unknown preview page', { status: 404 });
+const published = Astro.url.searchParams.get('published') === '1';
+const content = published ? await getPublished(session) : (await getDraft(session)).content;
+---
+<Venue page={page} content={content} preview={published ? 'published' : 'draft'} />

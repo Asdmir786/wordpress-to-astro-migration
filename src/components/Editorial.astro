@@ -1,0 +1,151 @@
+---
+import { photos, type PageContent, type PageSlug } from '../editor/content';
+import { venuePath, type PreviewMode } from '../venue/navigation';
+import copy from '../venue/page-copy.json';
+import '../venue/country-weekend-gatherings.css';
+
+interface Props {
+  page: Exclude<PageSlug, 'reservations'>;
+  content: PageContent;
+  preview?: PreviewMode;
+}
+const { page, content: { title, excerpt, photo }, preview } = Astro.props;
+const requestHref = venuePath('reservations', preview);
+const captions = {
+  'house-exterior': 'The garden approach',
+  'guest-room': 'A room above the garden',
+  terrace: 'The dining terrace',
+  'house-table': 'The dining room',
+};
+const sections = copy[page].map(section => ({
+  ...section,
+  id: section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''),
+}));
+const descriptions = {
+  'guest-room': 'A guest room with lime-plaster walls and a view of the wooded hills',
+  terrace: 'A long table laid for lunch on a shaded hillside terrace',
+};
+---
+{page === 'gatherings' ? (
+  <article class="shell country-gatherings">
+    <header class="gatherings-opening">
+      <h1>{title}</h1>
+      <p>{excerpt}</p>
+    </header>
+
+    <section class="gatherings-choice" aria-label="Plan your gathering">
+      <div id="retreats-and-workshops">
+        {copy.gatherings.map(({ occasion, title, body, action }) => (
+          <section class="gatherings-occasion" id={occasion === 'celebration' ? 'private-celebrations' : undefined} aria-labelledby={occasion}>
+            <h2 id={occasion}>{title}</h2>
+            <p>{body}</p>
+            <a class="text-link" href={`${requestHref}${preview ? '&' : '?'}occasion=${occasion}`}>
+              {action} <span class="forward-mark" aria-hidden="true"></span>
+            </a>
+          </section>
+        ))}
+      </div>
+      {photo && (
+        <figure>
+          <img width="1536" height="1024" alt={photos[photo].alt} fetchpriority="high" src={'/assets/' + photo + '.webp'} />
+          <figcaption>{captions[photo]}</figcaption>
+        </figure>
+      )}
+    </section>
+
+    <section class="gatherings-lunch" aria-labelledby="lunch-heading">
+      <div class="gatherings-spread">
+        <h2 id="lunch-heading">Leave time for lunch.</h2>
+        <div>
+          <p>By midday, the table might be covered in sketchbooks and half‑finished drawings.
+            Leave them where they are and take lunch out under the trees.</p>
+          <p>On cooler days, tuck the paper away and pass the bread and bowls of soup down the long table.</p>
+          <a class="text-link" href={venuePath('food-and-table', preview)}>
+            Explore the food <span class="forward-mark" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+      <img width="1536" height="1024" loading="lazy" decoding="async" src="/assets/house-table.webp" alt={photos['house-table'].alt} />
+    </section>
+
+    <section class="gatherings-rest" aria-labelledby="rest-heading">
+      <img width="1536" height="1024" loading="lazy" decoding="async" src="/assets/guest-room.webp" alt={photos['guest-room'].alt} />
+      <div>
+        <h2 id="rest-heading">Staying the night?</h2>
+        <p>While the last few guests linger downstairs, you can slip away to a room above the garden.
+          In the morning, open the window to the hills.</p>
+        <p>Ask about rooms for your group when we get in touch.</p>
+        <a class="text-link" href={venuePath('the-house', preview)}>
+          See the rooms <span class="forward-mark" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="gatherings-planning gatherings-spread" aria-labelledby="planning-heading">
+      <h2 id="planning-heading">Planning your day</h2>
+      <div class="visit-questions">
+        <details>
+          <summary>Can we eat on the terrace?<span class="disclosure-mark" aria-hidden="true"></span></summary>
+          <p>Ask us about setting the table outside and where to move if the weather turns.
+            If anyone has an allergy or dietary requirement, let us know before you agree on a menu.</p>
+        </details>
+        <details>
+          <summary>How do we arrange arrivals?<span class="disclosure-mark" aria-hidden="true"></span></summary>
+          <p>Agree on an arrival window and ask for directions to share with your guests.
+            If you need step-free access, check the route from drop-off to each space you’ll be using.</p>
+          <a class="text-link" href={venuePath('plan-your-visit', preview)}>
+            Plan your visit <span class="forward-mark" aria-hidden="true"></span>
+          </a>
+        </details>
+        <details>
+          <summary>When is our date confirmed?<span class="disclosure-mark" aria-hidden="true"></span></summary>
+          <p>Your request gives us a date and a group size to check. Wait for the team to confirm
+            the date and the space before you send out invitations.</p>
+        </details>
+        <a class="button" href={requestHref}>
+          Request a date <span aria-hidden="true" class="forward-mark"></span>
+        </a>
+      </div>
+    </section>
+  </article>
+) : (
+  <article class:list={['shell', 'editorial-page', { 'practical-page': !photo }]}>
+    <div class="editorial-masthead">
+      <header class="editorial-intro">
+        <h1>{title}</h1>
+        <p>{excerpt}</p>
+      </header>
+      {photo && (
+        <figure class="editorial-image">
+          <img alt={photo === 'guest-room' || photo === 'terrace' ? descriptions[photo] : photos[photo].alt}
+            fetchpriority="high" height="1024" src={'/assets/' + photo + '.webp'} width="1536" />
+        </figure>
+      )}
+    </div>
+    <div class="editorial-body">
+      {page === 'plan-your-visit' ? (
+        <section class="visit-questions" aria-label="Visiting Sablefern House">
+          {sections.map((section, index) => <details open={index === 0} id={section.id}>
+            <summary>{section.title}<span class="disclosure-mark" aria-hidden="true"></span></summary>
+            <div class="site-prose"><p>{section.body}</p></div>
+          </details>)}
+        </section>
+      ) : (
+        <div class="site-prose">
+          {sections.map(section => <section class="editorial-section" aria-labelledby={section.id}>
+            <h2 id={section.id}>{section.title}</h2><p>{section.body}</p>
+          </section>)}
+        </div>
+      )}
+      <aside class:list={['editorial-guide', { 'visit-next-step': page === 'plan-your-visit' }]}>
+        {page !== 'plan-your-visit' && <nav aria-label="On this page">
+          <p class="guide-label">On this page</p>
+          <ul>
+            {sections.map(section => <li><a href={'#' + section.id}>{section.title}</a></li>)}
+          </ul>
+        </nav>}
+        <a class="button" href={requestHref}>Request a reservation <span aria-hidden="true" class="forward-mark"></span></a>
+      </aside>
+    </div>
+  </article>
+)}

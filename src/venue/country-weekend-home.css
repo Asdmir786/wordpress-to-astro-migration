@@ -1,0 +1,210 @@
+.country-home {
+  --chapter-gap: clamp(56px, 8vw, 116px);
+  color: var(--country-ink);
+}
+
+.country-home :is(h1, h2) {
+  font: 700 clamp(33px, 3.4vw, 48px)/1.08 var(--country-display);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.country-home p {
+  max-width: 45ch;
+  color: var(--country-muted);
+  font-size: clamp(16px, 1.32vw, 18px);
+  line-height: 1.65;
+  margin-top: 18px;
+}
+
+.country-home img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.country-home .text-link {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.country-home .button {
+  margin-top: 26px;
+  border-radius: 100px;
+  font-size: 15px;
+  padding-inline: 24px;
+  min-height: 52px;
+}
+
+/* Leave the sunlit east side of the photograph unobstructed. */
+.country-opening {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(535px, 82svh, 900px);
+  background: #22352b;
+  color: #fffef3;
+}
+
+.country-opening img,
+.country-opening::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -2;
+}
+
+.country-opening img { object-position: 55% 53%; }
+
+.country-opening::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(13 25 17 / 45%), transparent 72%),
+    linear-gradient(0deg, rgb(10 19 13 / 76%), rgb(10 19 13 / 20%) 49%, transparent 78%);
+}
+
+.country-opening header {
+  padding-block: clamp(62px, 8svh, 100px) clamp(48px, 8.4svh, 106px);
+}
+
+.country-opening h1 {
+  font-size: clamp(56px, 6.9vw, 96px);
+  max-width: 17ch;
+  line-height: 1.02;
+}
+
+.country-opening p {
+  max-width: 39ch;
+  margin-top: 16px;
+  color: inherit;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.country-opening .button.hero-reservation {
+  min-height: 58px;
+  padding: 8px 9px 8px 22px;
+  gap: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #21372b;
+  background: #f1f5d7;
+  box-shadow: 0 6px 20px rgb(10 19 13 / 23%);
+}
+
+.hero-reservation-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fffef3;
+  background: #21372b;
+}
+
+.country-opening .button.hero-reservation:is(:hover, :focus-visible) { background: #fffef3; }
+.country-opening .button.hero-reservation:active { background: #e1eac6; }
+.country-opening .hero-reservation:focus-visible { outline: 2px solid #fffef3; outline-offset: 4px; }
+.country-opening .hero-reservation:hover .forward-mark { transform: none; }
+
+.country-home > section + section { margin-top: var(--chapter-gap); }
+
+.country-chapter, .country-visit {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  align-items: center;
+  gap: 24px clamp(36px, 7.5vw, 110px);
+}
+
+.country-chapter img { aspect-ratio: 1.4; border-radius: 3px; }
+.country-chapter > div { max-width: 46ch; }
+.country-chapter > div:only-child { grid-column: 1 / -1; max-width: 65ch; }
+
+.country-chapter[data-section="intro"] img { grid-area: 1 / 2; }
+.country-chapter[data-section="intro"] > div { justify-self: center; }
+.country-chapter[data-section="rooms"] { grid-template-columns: 1.32fr 1fr; }
+.country-chapter[data-section="rooms"] img { aspect-ratio: 1.55; }
+
+.country-chapter[data-section="terrace"] {
+  grid-template-columns: 1fr;
+  row-gap: clamp(24px, 3vw, 42px);
+}
+
+.country-chapter[data-section="terrace"] img {
+  aspect-ratio: 2.32;
+  object-position: center 60%;
+}
+
+.country-chapter[data-section="terrace"] > div {
+  display: grid;
+  grid-template-columns: 1fr 1.14fr;
+  column-gap: clamp(36px, 7.5vw, 110px);
+  max-width: none;
+}
+.country-chapter[data-section="terrace"] p { margin: 0; max-width: 56ch; }
+.country-chapter[data-section="terrace"] a { grid-column: 2; justify-self: start; }
+
+.country-visit {
+  align-items: start;
+  border-top: 1px solid var(--country-rule);
+  padding-top: clamp(32px, 5vw, 70px);
+}
+
+.country-visit .visit-questions { border-top: 0; }
+.country-visit .visit-questions details { border-color: var(--country-rule); }
+.country-visit .visit-questions summary {
+  padding-block: 21px;
+  font: 700 clamp(18px, 1.72vw, 24px)/1.25 var(--country-display);
+  letter-spacing: -.02em;
+}
+.country-visit .visit-questions details:first-child summary { padding-top: 8px; }
+.country-visit .visit-questions p { max-width: 61ch; font-size: 16px; margin: 0; }
+
+.country-invitation {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  background: var(--country-highlight);
+  padding: clamp(46px, 6vw, 86px) clamp(18px, 4vw, 54px);
+}
+
+.country-invitation h2 { font-size: clamp(36px, 4.3vw, 60px); }
+.country-invitation p { max-width: 45ch; text-wrap: balance; }
+
+@media (max-width: 800px) {
+  .country-chapter, .country-chapter[data-section="rooms"], .country-visit { grid-template-columns: 1fr; }
+  .country-chapter > div, .country-home .country-chapter p { max-width: 60ch; }
+  .country-chapter img, .country-chapter[data-section="terrace"] img { aspect-ratio: 1.5; }
+  .country-chapter[data-section="intro"] img { grid-area: auto; }
+  .country-chapter[data-section="intro"] > div { grid-row: 1; justify-self: start; }
+  .country-chapter[data-section="terrace"] > div { display: block; }
+  .country-chapter[data-section="terrace"] p { margin-top: 18px; }
+  .country-visit .visit-questions { border-top: 1px solid var(--country-rule); }
+  .country-visit .visit-questions details:first-child summary { padding-top: 21px; }
+}
+
+@media (max-width: 620px) {
+  .country-opening { min-height: clamp(500px, 81svh, 740px); }
+  .country-opening img { object-position: 58% center; }
+  .country-opening::before {
+    background: linear-gradient(0deg, rgb(10 19 13 / 86%), rgb(10 19 13 / 57%) 35%, transparent 76%);
+  }
+  .country-opening header { padding: 48px 4px 38px; }
+  .country-opening h1 { max-width: 10ch; font-size: clamp(49px, 13.8vw, 70px); }
+  .country-opening p { max-width: 36ch; font-size: 17px; }
+  .country-home .button { margin-top: 22px; padding-inline: 20px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .country-home .text-link:hover .forward-mark { transform: translateX(2px); }
+  .hero-reservation-icon .forward-mark { transition: transform 240ms cubic-bezier(.2, .75, .25, 1); }
+  .country-opening .hero-reservation:is(:focus-visible, :active) .forward-mark { transform: translateX(4px); }
+
+  @media (hover: hover) {
+    .country-opening .hero-reservation:hover .forward-mark { transform: translateX(4px); }
+  }
+}

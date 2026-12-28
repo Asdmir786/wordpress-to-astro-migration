@@ -1,0 +1,7 @@
+.runtime
+.env
+.env.*
+test-results
+playwright-report
+node_modules
+infra

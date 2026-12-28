@@ -1,0 +1,62 @@
+{
+  "the-house": [
+    {
+      "title": "Rooms above the garden",
+      "body": "Open the guest-room windows to the garden and tree line. The rooms give you somewhere quiet to read or put your feet up between meals."
+    },
+    {
+      "title": "The table and terrace",
+      "body": "The long dining table is where the house comes together. Step outside onto the stone terrace for a break, or settle into the sitting room when the weather turns."
+    }
+  ],
+  "gatherings": [
+    {
+      "occasion": "retreat",
+      "title": "Team retreats",
+      "body": "Meet around the dining table, with the sitting room for smaller conversations.",
+      "action": "Request a retreat"
+    },
+    {
+      "occasion": "workshop",
+      "title": "Workshops",
+      "body": "Spread out your materials indoors, then take a break on the terrace.",
+      "action": "Request a workshop"
+    },
+    {
+      "occasion": "celebration",
+      "title": "Private celebrations",
+      "body": "Begin outdoors and bring everyone in for a meal around the table.",
+      "action": "Request a celebration"
+    }
+  ],
+  "reservations": [
+    {
+      "title": null,
+      "body": "We can discuss the terrace or the dining room when we follow up. The team confirms the date and space after checking availability."
+    }
+  ],
+  "food-and-table": [
+    {
+      "title": "A meal around the table",
+      "body": "For a workshop lunch, plan around soups, bread and salads. For a longer evening, a shared meal might start with roast vegetables, followed by herb-roasted chicken or a chickpea stew. Ask about setting the table indoors or on the terrace."
+    },
+    {
+      "title": "Dietary enquiries",
+      "body": "Tell the team about allergies and dietary requirements when they follow up. Ask which dishes and preparation arrangements are available for your group before settling on a menu."
+    }
+  ],
+  "plan-your-visit": [
+    {
+      "title": "When should we plan to arrive?",
+      "body": "Agree an arrival window and ask for directions when the team follows up. If guests are travelling separately, share the confirmed details with your group before setting out."
+    },
+    {
+      "title": "When is a date confirmed?",
+      "body": "A reservation request records the date you prefer. The venue team checks availability and confirms the date and space with you."
+    },
+    {
+      "title": "What if someone needs step-free access?",
+      "body": "Ask about the route from drop-off to the rooms you plan to use. It helps to mention which guests need step-free access, a nearby drop-off point or space for a mobility aid."
+    }
+  ]
+}

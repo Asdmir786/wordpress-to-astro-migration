@@ -1,0 +1,41 @@
+---
+import { bookingDate, bookingTime, deliveryLabel, reservationLink, type Booking } from '../../venue/desk';
+import Icon from './Icon.astro';
+interface Props { records: Booking[]; compact?: boolean; filtered?: boolean; }
+const { records, compact, filtered } = Astro.props;
+---
+{records.length === 0 ? (
+  <div class="desk-empty desk-empty-requests">
+    <Icon name="reservations" />
+    <strong>{filtered ? 'No matching requests' : 'No requests yet'}</strong>
+    {filtered ? <a class="desk-text-link" href="/staff/?view=reservations">View all requests <Icon name="forward" /></a>
+      : <p>New reservation requests will appear here when a guest submits the form.</p>}
+  </div>
+) : (
+  <table class:list={['desk-table', { 'desk-table-compact': compact }]}>
+    <thead>
+      <tr>
+        <th scope="col">Reservation</th>
+        <th scope="col" class="desk-table-date">Preferred date</th>
+        {!compact && <th scope="col" class="desk-table-time">Submitted</th>}
+        <th scope="col">Staff email</th>
+      </tr>
+    </thead>
+    <tbody>
+      {records.map(record => (
+        <tr>
+          <th scope="row">
+            <a class="desk-record-link" href={reservationLink(record.reference)} aria-label={'View reservation ' + record.reference}>
+              {record.reference}
+            </a>
+            <span class="desk-row-meta">{record.guestName || record.event}</span>
+            <span class="desk-row-meta desk-mobile-date">Preferred {bookingDate(record.date)}</span>
+          </th>
+          <td class="desk-table-date"><time datetime={record.date}>{bookingDate(record.date)}</time></td>
+          {!compact && <td class="desk-table-time"><time datetime={record.savedAt}>{bookingTime(record.savedAt)}</time></td>}
+          <td><span class="delivery-status" data-status={record.notification}>{deliveryLabel(record.notification)}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

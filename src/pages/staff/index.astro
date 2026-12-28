@@ -1,0 +1,52 @@
+---
+import Desk from '../../layouts/Desk.astro';
+import Account from '../../components/desk/Account.astro';
+import Overview from '../../components/desk/Overview.astro';
+import Collection from '../../components/desk/Collection.astro';
+import Reservation from '../../components/desk/Reservation.astro';
+import { requestedView, type DeskData, type Booking } from '../../venue/desk';
+import { readSession } from '../../server/session';
+import { findReservation, workspace } from '../../server/reservations';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const session = readSession(Astro.cookies);
+if (!session || session.role === 'guest') {
+  const next = '/staff/' + Astro.url.search;
+  return Astro.redirect('/login/?next=' + encodeURIComponent(next));
+}
+const params = Astro.url.searchParams;
+const view = requestedView(params);
+let data: DeskData | undefined;
+let record: Booking | null = null;
+let unavailable = false;
+try {
+  if (view === 'reservation') {
+    const reference = params.get('ref') ?? '';
+    if (/^(?:SF|AH)-[A-Z0-9]+$/.test(reference)) record = await findReservation(session, reference);
+    if (!record) Astro.response.status = 404;
+  } else if (view !== 'account') {
+    data = await workspace(session);
+  }
+} catch {
+  unavailable = true;
+  Astro.response.status = 503;
+}
+---
+<Desk view={view}>
+  {unavailable ? (
+    <section class="desk-title">
+      <div><h1>Reservations unavailable</h1><p>We couldn’t load the desk. Please try again.</p></div>
+      <a class="button button-small" href={'/staff/' + Astro.url.search}>Try again</a>
+    </section>
+  ) : view === 'account' ? <Account />
+    : record ? <Reservation record={record} />
+    : data && view === 'overview' ? <Overview data={data} />
+    : data ? <Collection data={data} inbox={view === 'inbox'} />
+    : (
+      <section class="desk-title">
+        <div><h1>Reservation unavailable</h1><p>Check the reference or choose a request from the list.</p></div>
+        <a class="button button-small" href="/staff/?view=reservations">View all requests</a>
+      </section>
+    )}
+</Desk>

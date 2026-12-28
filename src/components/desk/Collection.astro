@@ -1,0 +1,66 @@
+---
+import { bookingTime, reservationLink, type DeskData } from '../../venue/desk';
+import Icon from './Icon.astro';
+import RequestTable from './RequestTable.astro';
+
+interface Props { data: DeskData; inbox: boolean; }
+const { data, inbox } = Astro.props;
+const filters = [
+  ['all', 'All requests'], ['captured', 'Email received'], ['failed', 'Email failed'], ['queued', 'Queued'],
+] as const;
+const folders = [['received', 'Received'], ['failed', 'Delivery failures']] as const;
+const folder = Astro.url.searchParams.get('folder') === 'failed' ? 'failed' : 'received';
+const status = filters.find(([key]) => key === Astro.url.searchParams.get('status'))?.[0] ?? 'all';
+const messages = data[folder];
+const records = status === 'all' ? data.recent : data.recent.filter(item => item.notification === status);
+---
+<header class="desk-title">
+  <div>
+    <h1>{inbox ? 'Staff inbox' : 'Reservation requests'}</h1>
+    <p>{inbox ? 'Staff email receipts and delivery failures for recent requests.' : 'Open a request to see guest details and the staff email receipt.'}</p>
+  </div>
+  {inbox ? (
+    <a class="button button-small button-quiet" href={'/staff/?view=inbox&folder=' + folder}><Icon name="refresh" /> Refresh inbox</a>
+  ) : (
+    <a class="button button-small" href="/reservations/"><Icon name="add" /> New request</a>
+  )}
+</header>
+{inbox ? (
+  <section class="desk-panel" aria-label="Inbox messages">
+    <nav class="desk-tabs" aria-label="Inbox folders">
+      {folders.map(([key, label]) => (
+        <a href={'/staff/?view=inbox&folder=' + key} aria-current={key === folder ? 'page' : undefined}>
+          {label} <span class="desk-tab-count">{data[key].length}</span>
+        </a>
+      ))}
+    </nav>
+    {messages.length ? (
+      <ul class="desk-inbox-list">
+        {messages.map(record => (
+          <li>
+            <a href={reservationLink(record.reference) + '#record-delivery'} data-staff-read={folder === 'received' ? record.reference : undefined}>
+              <span class="desk-inbox-state" data-status={folder}><Icon name={folder} /></span>
+              <span class="desk-inbox-message">
+                <strong>{record.subject || (folder === 'failed' ? 'Staff email failed for ' : 'Reservation request ') + record.reference}</strong>
+                <small>{record.event}{record.guestName && ' · ' + record.guestName}</small>
+              </span>
+              <time datetime={record.capturedAt ?? record.savedAt}>{bookingTime(record.capturedAt ?? record.savedAt)}</time>
+              <Icon name="next" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : <p class="desk-empty">{folder === 'failed' ? 'No recent staff emails failed.' : 'No staff email receipts yet.'}</p>}
+  </section>
+) : (
+  <section class="desk-panel" aria-label="Reservation list">
+    <nav class="desk-tabs desk-filters" aria-label="Filter reservations">
+      {filters.map(([key, label]) => (
+        <a href={'/staff/?view=reservations&status=' + key} aria-current={key === status ? 'page' : undefined}>
+          {label} <span class="desk-tab-count">{data.counts[key === 'all' ? 'saved' : key]}</span>
+        </a>
+      ))}
+    </nav>
+    <RequestTable records={records} filtered={status !== 'all'} />
+  </section>
+)}

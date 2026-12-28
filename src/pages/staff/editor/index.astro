@@ -1,0 +1,16 @@
+---
+import SiteEditor from '../../../editor/SiteEditor';
+import '../../../editor/editor.css';
+import Document from '../../../layouts/Document.astro';
+import { readSession } from '../../../server/session';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+const session = readSession(Astro.cookies);
+if (!session || session.role === 'guest') return Astro.redirect('/login/?next=/staff/editor/');
+---
+<Document title="Site editor | Sablefern House" area="staff">
+  <SiteEditor client:load />
+  <noscript>Turn on JavaScript to use the site editor. <a href="/staff/">Back to reservations desk</a></noscript>
+</Document>

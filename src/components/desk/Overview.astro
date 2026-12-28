@@ -1,0 +1,68 @@
+---
+import { bookingTime, deliveryLabel, reservationLink, type DeskData } from '../../venue/desk';
+import RequestTable from './RequestTable.astro';
+import Icon from './Icon.astro';
+
+interface Props { data: DeskData; }
+const { data: { recent, counts } } = Astro.props;
+const latest = recent[0];
+const metrics = [
+  ['saved', 'Requests', 'reservations', 'all'],
+  ['captured', 'Received', 'received', 'captured'],
+  ['queued', 'Queued', 'clock', 'queued'],
+  ['failed', 'Failed', 'failed', 'failed'],
+] as const;
+---
+<header class="desk-title">
+  <div>
+    <h1>Reservations overview</h1>
+    <p>{counts.saved === 200 ? 'Staff email delivery for the 200 most recent requests.' : 'Recent requests and staff email delivery.'}</p>
+  </div>
+  <a class="button button-small" href="/reservations/"><Icon name="add" /> New request</a>
+</header>
+<nav class="desk-metrics" aria-label="Recent reservation activity">
+  {metrics.map(([key, label, icon, filter]) => (
+    <a href={'/staff/?view=reservations&status=' + filter} data-status={key} data-count={counts[key]}>
+      <Icon name={icon} />
+      <span>{key === 'saved' ? label : <><span class="desk-metric-context">Emails </span>{label.toLowerCase()}</>}</span>
+      <strong>{counts[key]}</strong>
+    </a>
+  ))}
+</nav>
+<div class:list={['desk-overview', { 'has-recent': latest }]}>
+  <section class="desk-panel" aria-label="Recent requests">
+    <header class="desk-panel-heading">
+      <h2>Recent requests</h2>
+      {latest && <a class="desk-text-link" href="/staff/?view=reservations">View all requests <Icon name="forward" /></a>}
+    </header>
+    <RequestTable records={recent.slice(0, 5)} compact />
+  </section>
+  {latest && (
+    <section aria-labelledby="latest-title" class="desk-receipt">
+      <h2 id="latest-title">Latest request</h2>
+      <a class="desk-record-link" href={reservationLink(latest.reference)}>
+        {latest.reference}<Icon name="forward" />
+      </a>
+      <p class="desk-row-meta">{latest.event}</p>
+      <dl class="desk-timeline">
+        <div>
+          <dt><Icon name="reservations" />Request saved</dt>
+          <dd><time datetime={latest.savedAt}>{bookingTime(latest.savedAt)}</time></dd>
+        </div>
+        <div data-status={latest.notification}>
+          <dt>
+            <Icon name={latest.notification === 'captured' ? 'received' : latest.notification === 'failed' ? 'failed' : 'clock'} />
+            Staff email {deliveryLabel(latest.notification).toLowerCase()}
+          </dt>
+          <dd>{latest.capturedAt ? <time datetime={latest.capturedAt}>{bookingTime(latest.capturedAt)}</time>
+            : latest.notification === 'failed' ? 'Open the request to follow up with the guest.'
+            : latest.notification === 'queued' ? 'Waiting for the staff inbox receipt.' : 'Receipt time unavailable.'}</dd>
+        </div>
+      </dl>
+      <a class="desk-text-link" href={reservationLink(latest.reference) + '#record-delivery'}
+        data-staff-read={latest.notification === 'captured' ? latest.reference : undefined}>
+        {latest.capturedAt ? 'View inbox receipt' : 'View delivery details'} <Icon name="forward" />
+      </a>
+    </section>
+  )}
+</div>

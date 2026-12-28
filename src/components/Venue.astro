@@ -1,0 +1,77 @@
+---
+import Document from '../layouts/Document.astro';
+import { navigation, venuePath, type PreviewMode, type VenuePage } from '../venue/navigation';
+import type { SiteContent, PageSlug } from '../editor/content';
+import Wordmark from './Wordmark.astro';
+import ThemeButton from './ThemeButton.astro';
+import Home from './Home.astro';
+import Editorial from './Editorial.astro';
+import Reservations from './Reservations.astro';
+import Icon from './desk/Icon.astro';
+import '../venue/country-weekend.css';
+
+interface Props {
+  page: VenuePage | 'missing';
+  content: SiteContent;
+  preview?: PreviewMode;
+}
+
+const { page, content, preview } = Astro.props;
+const { theme, sections, pages } = content;
+const title = page === 'home' ? 'Sablefern House – A country house for small gatherings'
+  : (page === 'missing' ? 'Page unavailable' : pages[page].title.replace(/\s+/g, ' ').trim()) + ' | Sablefern House';
+const description = page === 'home' ? sections.find(section => section.id === 'hero')?.text : page !== 'missing' ? pages[page].excerpt : undefined;
+const link = (slug: VenuePage) => venuePath(slug, preview);
+const links = Object.keys(navigation) as PageSlug[];
+---
+<Document title={title} description={description} canonical={page !== 'missing' && !preview ? link(page) : undefined}>
+  <div
+    class="venue country-weekend"
+    data-font={theme.font}
+    data-header={theme.header}
+    data-footer={theme.footer}
+    style={{ '--venue-accent': theme.accent, '--venue-paper': theme.paper }}
+  >
+    <header class="site-header">
+      <div class="shell header-layout">
+        <Wordmark href={link('home')} logo={theme.logo} home={page === 'home'} />
+        <nav aria-label="Main navigation" class="main-nav" id="venue-navigation">
+          {links.map(slug => <a href={link(slug)} class:list={{ 'nav-booking': slug === 'reservations' }} aria-current={page === slug ? 'page' : undefined}>{slug === 'gatherings' ? 'Gatherings' : navigation[slug]}</a>)}
+          {!preview && <a class="mobile-staff" href="/staff/">Staff sign-in</a>}
+        </nav>
+        <div class="header-utility">
+          <a class="mobile-booking" href={link('reservations')} aria-current={page === 'reservations' ? 'page' : undefined}>Reservations</a>
+          <ThemeButton />
+          {!preview && <a aria-label="Staff sign-in" class="header-staff" href="/staff/"><Icon name="account" />Staff</a>}
+          <button aria-controls="venue-navigation" aria-expanded="false" aria-label="Open navigation"
+            class="icon-control menu-toggle" data-menu-toggle hidden type="button"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="main-content">
+      {page === 'missing' ? (
+        <section class="shell missing-page">
+          <h1>Page unavailable</h1>
+          <p>We couldn’t find the page you requested.</p>
+          <a class="button" href="/">Return to Sablefern House</a>
+        </section>
+      ) : page === 'home' ? (
+        <Home sections={sections} preview={preview} />
+      ) : page === 'reservations' ? (
+        <Reservations content={pages.reservations} preview={preview} />
+      ) : (
+        <Editorial page={page} content={pages[page]} preview={preview} />
+      )}
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-layout">
+        <Wordmark href={link('home')} logo={theme.logo} />
+        <nav aria-label="Footer navigation">
+          {links.filter(slug => slug !== 'reservations').map(slug => <a href={link(slug)}>{slug === 'gatherings' ? 'Gatherings' : navigation[slug]}</a>)}
+          {!preview && <a href="/staff/">Staff sign-in</a>}
+        </nav>
+        <a class="button button-quiet footer-booking" href={link('reservations')}>Request a reservation <span aria-hidden="true" class="forward-mark"></span></a>
+      </div>
+    </footer>
+  </div>
+</Document>

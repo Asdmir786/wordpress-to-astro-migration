@@ -1,0 +1,69 @@
+<div class="staff-notifications" data-endpoint="/api/reservations" data-staff-notifications="">
+ <button aria-controls="staff-notifications" aria-expanded="false" class="button button-small button-quiet notifications-toggle" data-notifications-toggle="" type="button">
+  <svg aria-hidden="true" class="desk-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+   <path d="M10 20a2 2 0 0 0 4 0m3-9a5 5 0 1 0-10 0c0 3-1 4-2 5h14c-1-1-2-2-2-5Z">
+   </path>
+  </svg>
+  <span class="sr-only">
+   Notifications
+  </span>
+  <span aria-hidden="true" class="notifications-count" data-notifications-count="" hidden="">
+  </span>
+  <span class="sr-only" data-notifications-count-label="">
+  </span>
+ </button>
+ <span class="sr-only" data-notifications-announcement="" role="status">
+ </span>
+ <section aria-labelledby="staff-notifications-title" class="notification-tray" hidden="" id="staff-notifications">
+  <header class="notification-header">
+   <h2 id="staff-notifications-title">
+    Notifications
+   </h2>
+   <button class="notification-action" data-mark-all="" disabled="" type="button">
+    Mark all as read
+   </button>
+  </header>
+  <p class="notification-message" data-notifications-message="">
+   Loading notifications…
+  </p>
+  <div data-notification-content="" hidden="">
+   <div aria-label="Notification views" class="notification-views">
+    <button aria-controls="received-notifications" aria-pressed="true" data-notification-choice="received" type="button">
+     Inbox
+    </button>
+    <button aria-controls="failed-notifications" aria-pressed="false" data-notification-choice="failed" type="button">
+     Delivery failures
+     <span data-notification-failure-count="">
+     </span>
+    </button>
+   </div>
+   <div class="notification-scroll">
+    <section aria-labelledby="notification-inbox-label" data-notification-view="received" id="received-notifications">
+     <h3 class="sr-only" id="notification-inbox-label">
+      Inbox
+     </h3>
+     <ul class="notification-list" data-notifications-received="">
+     </ul>
+     <p class="notification-empty" data-notifications-empty="" hidden="">
+      No recent reservation emails.
+     </p>
+    </section>
+    <section aria-labelledby="notification-failures-label" class="notification-failures" data-notification-view="failed" hidden="" id="failed-notifications">
+     <h3 class="sr-only" id="notification-failures-label">
+      Delivery failures
+     </h3>
+     <p data-notification-failure-summary="">
+      These requests are on file. Their staff emails failed.
+     </p>
+     <ul class="notification-list" data-notifications-failed="">
+     </ul>
+    </section>
+   </div>
+  </div>
+  <button class="notification-action notification-retry" data-notification-retry="" hidden="" type="button">
+   Try again
+  </button>
+ </section>
+</div>
+
+<script is:inline defer src="/assets/staff-notifications.js"></script>

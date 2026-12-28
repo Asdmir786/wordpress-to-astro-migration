@@ -1,0 +1,141 @@
+---
+import Document from '../../layouts/Document.astro';
+import ThemeButton from '../../components/ThemeButton.astro';
+import Wordmark from '../../components/Wordmark.astro';
+import results from '../../venue/results.json';
+import '../../venue/migration.css';
+
+const baseline = 'https://sablefern-venue.vercel.app/';
+const rows: {metric: string; before: string; after: string}[] = results.rows;
+---
+<Document title="Moving Sablefern House from WordPress to Astro" description="Compare the original venue with the migration, try a reservation and change the site’s appearance in a private preview.">
+  <div class="migration">
+    <header class="study-header shell">
+      <Wordmark href="/" logo="house" />
+      <div>
+        <ThemeButton />
+        <a class="text-link" href="/">Visit the venue <span aria-hidden="true" class="forward-mark"></span></a>
+      </div>
+    </header>
+    <main id="main-content">
+      <section class="study-intro shell">
+        <div>
+          <p class="study-kicker">WordPress migration</p>
+          <h1>Moving Sablefern House to Astro</h1>
+        </div>
+        <p class="study-lede">Guests can use their saved links and request a date. Staff can check the inbox, edit the homepage and preview changes on a phone.</p>
+      </section>
+      <section class="study-comparison" aria-labelledby="comparison-title">
+        <div class="shell">
+          <div class="comparison-controls">
+            <h2 id="comparison-title">Compare the two sites</h2>
+            <fieldset>
+              <legend class="sr-only">View to compare</legend>
+              <label><input type="radio" name="surface" value="home" checked /><span>Homepage</span></label>
+              <label><input type="radio" name="surface" value="desk" /><span>Staff dashboard</span></label>
+            </fieldset>
+          </div>
+          <div class="comparison" data-comparison>
+            <img src="/migration/astro-home.jpg" alt="Migrated Astro homepage" width="1280" height="800" data-new />
+            <img src="/migration/wordpress-home.jpg" alt="Original WordPress-backed homepage" width="1280" height="800" data-original />
+            <span class="comparison-divider" aria-hidden="true"><span>
+              <svg viewBox="0 0 32 20" width="32" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 4-6 6 6 6m14-12 6 6-6 6M3 10h26" />
+              </svg>
+            </span></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Original site visible" aria-valuetext="50% WordPress, 50% Astro" />
+          </div>
+          <div class="comparison-caption">
+            <a href={baseline} data-original-link>Open WordPress version</a>
+            <p data-caption aria-live="polite">The original photographs, type and layout carry over.</p>
+            <a href="/" data-new-link>Open Astro version</a>
+          </div>
+        </div>
+      </section>
+      <section class="study-steps shell" aria-labelledby="walkthrough">
+        <div>
+          <h2 id="walkthrough">Try the migration</h2>
+          <p>This self-initiated project uses a fictional venue. Each visitor gets a private workspace and a test inbox.</p>
+        </div>
+        <ol>
+          <li>
+            <h3>Follow an existing link</h3>
+            <p>The six public pages keep their original addresses. The new site generates the pages before guests visit, so browsing can continue independently of the reservations database.</p>
+            <div class="study-links">
+              <a href={baseline + 'the-house/'}>Original rooms page</a>
+              <a href="/the-house/">Migrated rooms page</a>
+            </div>
+          </li>
+          <li>
+            <h3>Match a booking to its receipt</h3>
+            <p>Request a date with a fictional address such as guest@example.test. Open the demo dashboard in this browser and match the reference to the staff email.</p>
+            <div class="study-links">
+              <a href="/reservations/">Request a date</a>
+              <a href="/staff/?view=inbox">Open the inbox</a>
+            </div>
+          </li>
+          <li>
+            <h3>Make a homepage edit</h3>
+            <p>Pick a palette in Quick Appearance or move a section in Theme Builder. Preview it on mobile and publish a private copy. Only authorized staff can change the shared venue.</p>
+            <a href="/staff/editor/">Open the site editor</a>
+          </li>
+        </ol>
+      </section>
+      {rows.length > 0 && (
+        <section class="study-results shell" aria-labelledby="results-heading">
+          <h2 id="results-heading">Performance results</h2>
+          <table>
+            <thead><tr><th scope="col">Measurement</th><th scope="col">WordPress</th><th scope="col">Astro</th></tr></thead>
+            <tbody>
+              {rows.map(({ metric, before, after }) => (
+                <tr><th scope="row">{metric}</th><td>{before}</td><td>{after}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{results.method}</p>
+        </section>
+      )}
+    </main>
+    <footer class="study-footer shell">
+      <Wordmark href="/" logo="house" />
+      <a href="#main-content">Back to top</a>
+    </footer>
+  </div>
+</Document>
+<script>
+  const comparison = document.querySelector<HTMLElement>('[data-comparison]')!;
+  const slider = comparison.querySelector('input')!;
+  const original = comparison.querySelector<HTMLImageElement>('[data-original]')!;
+  const migrated = comparison.querySelector<HTMLImageElement>('[data-new]')!;
+  const oldLink = document.querySelector<HTMLAnchorElement>('[data-original-link]')!;
+  const newLink = document.querySelector<HTMLAnchorElement>('[data-new-link]')!;
+  const caption = document.querySelector<HTMLElement>('[data-caption]')!;
+  const oldHome = oldLink.href;
+  function reveal() {
+    const share = slider.valueAsNumber;
+    comparison.style.setProperty('--share', share + '%');
+    slider.setAttribute('aria-valuetext', share + '% WordPress, ' + (100 - share) + '% Astro');
+  }
+  function changeSurface() {
+    const selected = document.querySelector<HTMLInputElement>('input[name="surface"]:checked')!.value;
+    const desk = selected === 'desk';
+    const subject = desk ? 'staff dashboard' : 'homepage';
+    original.src = '/migration/wordpress-' + selected + '.jpg';
+    original.alt = 'Original WordPress-backed ' + subject;
+    migrated.src = '/migration/astro-' + selected + '.jpg';
+    migrated.alt = 'Migrated Astro ' + subject;
+    oldLink.href = desk ? oldHome + 'staff/' : oldHome;
+    newLink.href = desk ? '/staff/' : '/';
+    caption.textContent = desk
+      ? 'Staff can now open the site editor alongside reservations and the inbox.'
+      : 'The original photographs, type and layout carry over.';
+  }
+  slider.addEventListener('input', reveal);
+  for (const choice of document.querySelectorAll('input[name="surface"]')) {
+    choice.addEventListener('change', changeSurface);
+  }
+  window.addEventListener('pageshow', () => {
+    reveal();
+    changeSurface();
+  });
+</script>

@@ -1,0 +1,71 @@
+---
+import Document from './Document.astro';
+import { titles, type StaffView } from '../venue/desk';
+import ThemeButton from '../components/ThemeButton.astro';
+import Icon from '../components/desk/Icon.astro';
+import Notifications from '../components/desk/Notifications.astro';
+
+interface Props { view: StaffView; }
+const { view } = Astro.props;
+const active = view === 'reservation' ? 'reservations' : view;
+const links = [
+  ['overview', 'Overview', '/staff/'],
+  ['reservations', 'Reservations', '/staff/?view=reservations'],
+  ['inbox', 'Inbox', '/staff/?view=inbox'],
+  ['editor', 'Site editor', '/staff/editor/'],
+  ['account', 'Account settings', '/staff/?view=account'],
+] as const;
+---
+<Document area="staff" title={titles[view] + ' | Sablefern House'}>
+  <div class="desk-shell" data-desk-shell>
+    <aside class="desk-sidebar" id="staff-navigation">
+      <div class="desk-sidebar-inner">
+        <a class="desk-brand" href="/staff/">
+          <span aria-hidden="true" class="house-mark"><span></span></span>
+          <strong>Sablefern House</strong>
+        </a>
+        <nav aria-label="Staff navigation" class="desk-navigation">
+          {links.map(([key, label, href]) => (
+            <a href={href} aria-current={active === key ? 'page' : undefined}>
+              <Icon name={key} /><span>{label}</span>
+            </a>
+          ))}
+        </nav>
+        <a class="desk-venue-link" href="/"><Icon name="home" /> <span>View venue</span></a>
+      </div>
+    </aside>
+    <header class="desk-header">
+      <div class="desk-header-context">
+        <button aria-controls="staff-navigation" aria-expanded="false" aria-label="Open staff menu"
+          class="icon-control desk-menu-toggle" data-desk-menu hidden type="button">
+          <span class="desk-menu-open"><Icon name="menu" /></span>
+          <span class="desk-menu-close"><Icon name="close" /></span>
+        </button>
+        <span class="desk-origin">Reservations desk <Icon name="next" /></span>
+        <span class="desk-context-label">{titles[view]}</span>
+      </div>
+      <div class="desk-header-actions">
+        <ThemeButton />
+        <Notifications />
+        <details class="desk-account-menu" data-account-menu>
+          <summary aria-label="Account menu">
+            <span aria-hidden="true" class="staff-avatar" data-profile-initials>NH</span>
+            <span class="desk-account-name" data-profile-name>Nadia Hale</span>
+            <Icon name="down" />
+          </summary>
+          <div class="desk-account-panel">
+            <div class="desk-account-identity">
+              <strong data-profile-name>Nadia Hale</strong>
+              <span data-profile-role>Reservations manager</span>
+            </div>
+            <a href="/staff/?view=account"><Icon name="account" /> Account settings</a>
+            <form method="post" action="/api/logout">
+              <button data-profile-sign-out type="submit"><Icon name="logout" /> Sign out</button>
+            </form>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="desk-main" id="main-content"><slot /></main>
+  </div>
+</Document>

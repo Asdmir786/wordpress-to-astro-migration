@@ -1,0 +1,42 @@
+---
+import Document from '../../layouts/Document.astro';
+import { staffDestination } from '../../server/session';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const failed = Astro.url.searchParams.has('error');
+const next = staffDestination(Astro.url.searchParams.get('next'));
+---
+<Document title="Staff sign-in | Sablefern House" area="login">
+  <header class="sign-in-header shell">
+    <a href="/" class="sign-in-brand"><span class="house-mark" aria-hidden="true"><span></span></span>Sablefern House</a>
+    <a href="/" class="text-link">Back to the venue</a>
+  </header>
+  <main id="main-content" class="shell sign-in-layout">
+    <div class="sign-in-visual">
+      <img src="/assets/house-exterior.webp" srcset="/assets/house-exterior-840.webp 840w, /assets/house-exterior-1200.webp 1200w, /assets/house-exterior.webp 1672w" sizes="(max-width: 720px) 94vw, 48vw" width="1672" height="941" alt="" />
+    </div>
+    <section class="sign-in-content" aria-labelledby="sign-in-title">
+      <h1 id="sign-in-title">Staff sign-in</h1>
+      <p>Open the demo to try bookings, the staff dashboard, and the test inbox.</p>
+      {failed && <p role="alert" class="sign-in-error">Check your username and password and try again.</p>}
+      <form method="post" action="/api/session">
+        <input type="hidden" name="next" value={next} />
+        <input type="hidden" name="mode" value="demo" />
+        <button class="button" type="submit">Open demo dashboard</button>
+      </form>
+      <p class="sign-in-demo">Demo username <code>demo</code> · Demo password <code>sablefern</code></p>
+      <details class="sign-in-details" open={failed}>
+        <summary>Sign in with a username and password</summary>
+        <form method="post" action="/api/session" class="sign-in-form">
+          <input type="hidden" name="next" value={next} />
+          <label for="review-user">Username</label>
+          <input id="review-user" name="username" type="text" autocomplete="username" required maxlength="120" />
+          <label for="review-password">Password</label>
+          <input id="review-password" name="password" type="password" autocomplete="current-password" required maxlength="256" />
+          <button class="button" type="submit">Sign in</button>
+        </form>
+      </details>
+    </section>
+  </main>
+</Document>

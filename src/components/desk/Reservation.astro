@@ -1,0 +1,49 @@
+---
+import { bookingDate, bookingTime, deliveryLabel, type Booking } from '../../venue/desk';
+import Icon from './Icon.astro';
+
+interface Props { record: Booking; }
+const { record } = Astro.props;
+---
+<a class="desk-text-link desk-back" href="/staff/?view=reservations"><Icon name="back" /> All requests</a>
+<header class="desk-title">
+  <div>
+    <h1>{record.reference}</h1>
+    <p>Request submitted {bookingTime(record.savedAt)}</p>
+  </div>
+</header>
+<div class="desk-details">
+  <section class="desk-panel" aria-labelledby="visit-details">
+    <header class="desk-panel-heading"><h2 id="visit-details">Visit details</h2></header>
+    <dl class="desk-fields">
+      <div><dt>Reservation type</dt><dd>{record.event}</dd></div>
+      <div><dt>Preferred date</dt><dd>{bookingDate(record.date)}</dd></div>
+      <div><dt>Group size</dt><dd>Up to {record.guestCount} guests</dd></div>
+    </dl>
+  </section>
+  <section class="desk-panel" aria-labelledby="guest-details">
+    <header class="desk-panel-heading"><h2 id="guest-details">Guest contact details</h2></header>
+    {record.guestName ? (
+      <dl class="desk-fields">
+        <div><dt>Name</dt><dd>{record.guestName}</dd></div>
+        <div><dt>Email</dt><dd>{record.guestEmail}</dd></div>
+        <div><dt>Phone</dt><dd>{record.guestPhone}</dd></div>
+      </dl>
+    ) : <p class="desk-empty">No contact details were provided.</p>}
+  </section>
+  <section class="desk-panel desk-details-wide" aria-labelledby="record-delivery">
+    <header class="desk-panel-heading"><h2 tabindex="-1" id="record-delivery">Staff email</h2></header>
+    <dl class="desk-fields">
+      <div><dt>Delivery status</dt><dd><span class="delivery-status" data-status={record.notification}>{deliveryLabel(record.notification)}</span></dd></div>
+      {record.capturedAt ? (
+        <Fragment>
+          <div><dt>Subject</dt><dd>{record.subject}</dd></div>
+          <div><dt>Received at</dt><dd><time datetime={record.capturedAt}>{bookingTime(record.capturedAt)}</time></dd></div>
+          {record.messageId && <div><dt>Message ID</dt><dd><code class="desk-message-id">{record.messageId.replace(/@(?:localhost|127\.0\.0\.1|\[::1\])>?$/i, '@…>')}</code></dd></div>}
+        </Fragment>
+      ) : (
+        <div><dt>Inbox receipt</dt><dd>{record.notification === 'failed' ? 'The email could not be delivered. The request is on file.' : 'Delivery is pending.'}</dd></div>
+      )}
+    </dl>
+  </section>
+</div>

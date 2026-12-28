@@ -1,0 +1,6 @@
+---
+import Venue from '../components/Venue.astro';
+import { getPublished } from '../server/editor';
+const content = await getPublished();
+---
+<Venue page="missing" content={content} />

@@ -1,0 +1,52 @@
+<header class="desk-title">
+ <div>
+  <h1>
+   Account settings
+  </h1>
+ </div>
+</header>
+<section aria-labelledby="profile-title" class="desk-panel desk-profile-panel">
+ <header class="desk-panel-heading">
+  <div>
+   <h2 id="profile-title">
+    Profile details
+   </h2>
+   <p>
+    Changes apply to this browser tab.
+   </p>
+  </div>
+  <span aria-hidden="true" class="staff-avatar" data-profile-initials="">
+   NH
+  </span>
+ </header>
+ <form aria-describedby="profile-feedback" class="desk-profile-form" data-profile-form="">
+  <fieldset data-profile-fields="" disabled="">
+   <legend class="sr-only">
+    Your profile
+   </legend>
+   <label>
+    <span>
+     Display name
+    </span>
+    <input autocomplete="off" maxlength="60" name="displayName" required="" type="text" value="Nadia Hale"/>
+   </label>
+   <label>
+    <span>
+     Role
+    </span>
+    <input autocomplete="off" maxlength="60" name="role" required="" type="text" value="Reservations manager"/>
+   </label>
+   <label>
+    <span>
+     Email address
+    </span>
+    <input autocomplete="off" maxlength="120" name="email" required="" type="email" value="nadia.hale@example.test"/>
+   </label>
+   <button class="button button-small" type="submit">
+    Save changes
+   </button>
+  </fieldset>
+  <p class="desk-profile-feedback" id="profile-feedback" role="status">
+  </p>
+ </form>
+</section>

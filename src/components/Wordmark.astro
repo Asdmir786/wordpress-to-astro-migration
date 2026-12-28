@@ -1,0 +1,15 @@
+---
+import type { Theme } from '../editor/content';
+
+interface Props {
+  logo: Theme['logo'];
+  href: string;
+  home?: boolean;
+}
+const { logo, href, home } = Astro.props;
+---
+<a class="wordmark" href={href} aria-current={home ? 'page' : undefined}>
+  {logo === 'house' && <span aria-hidden="true" class="house-mark"><span></span></span>}
+  {logo === 'monogram' && <span aria-hidden="true" class="monogram">SH</span>}
+  <span>Sablefern <span class="wordmark-house">House</span></span>
+</a>

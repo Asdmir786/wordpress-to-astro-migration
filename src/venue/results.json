@@ -1,0 +1,12 @@
+{
+  "method": "These tests measure the original Astro migration before the guest-facing design refresh. Public traffic was sampled at 2 requests per second across the homepage, venue details, and reservation page. The mobile runs used the same Chrome device, network and CPU settings, with five paired samples per page. The mixed Astro-only run scheduled 10 public reads and 3 bookings per second for 18 seconds.",
+  "rows": [
+    { "metric": "Public response time, p95", "before": "1.31 s", "after": "0.20 s" },
+    { "metric": "Homepage mobile LCP, median", "before": "5.90 s", "after": "5.12 s" },
+    { "metric": "Venue details mobile LCP, median", "before": "4.60 s", "after": "3.28 s" },
+    { "metric": "Reservations mobile LCP, median", "before": "3.74 s", "after": "2.95 s" },
+    { "metric": "Homepage scripts transferred", "before": "4.73 kB", "after": "3.45 kB" },
+    { "metric": "Mixed load, bookings saved and matched to receipts", "before": "—", "after": "55 / 55" },
+    { "metric": "Mixed load, booking response time p95", "before": "—", "after": "2.16 s" }
+  ]
+}

@@ -1,0 +1,23 @@
+.sign-in-header, .sign-in-layout { --sans: 'Sablefern Manrope', 'Segoe UI', Arial, sans-serif; font-family: var(--sans); }
+.sign-in-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+.sign-in-brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 650; }
+.sign-in-layout { display: grid; grid-template-columns: 1.1fr 1fr; min-height: min(590px, 75vh); margin-block: 1rem 3rem; background: var(--surface); }
+.sign-in-visual { position: relative; min-height: 425px; }
+.sign-in-visual img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.sign-in-content { align-self: center; color: var(--ink); padding: clamp(1.3rem, 5vw, 4rem); }
+.sign-in-content h1 { font: 700 clamp(2.25rem, 5vw, 4rem)/1.04 var(--sans); letter-spacing: -.04em; margin: 0 0 1rem; }
+.sign-in-content > p { max-width: 40ch; margin: 0 0 1.4rem; }
+.sign-in-content .button { min-height: 44px; }
+.sign-in-content p.sign-in-demo { margin: .85rem 0; font-size: .9rem; }
+.sign-in-details { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: .85rem; }
+.sign-in-details summary { cursor: pointer; font-weight: 650; }
+.sign-in-details p { margin: .85rem 0; }
+.sign-in-form { display: grid; gap: .4rem; margin-top: .75rem; }
+.sign-in-form label { font-weight: 650; }
+.sign-in-form input:not([type="hidden"]) { width: 100%; padding: .65rem; min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.sign-in-form .button { justify-self: start; margin-top: .55rem; }
+.sign-in-content :focus-visible, .sign-in-header :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .sign-in-layout { grid-template-columns: 1fr; }
+  .sign-in-visual { min-height: clamp(120px, 37vw, 225px); }
+}

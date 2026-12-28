@@ -1,0 +1,79 @@
+.venue.country-weekend {
+  --sans: 'Sablefern Manrope', 'Segoe UI', Arial, sans-serif;
+  --country-display: var(--serif);
+  --country-paper: var(--paper);
+  --country-ink: var(--ink);
+  --country-muted: var(--muted);
+  --country-rule: var(--line);
+  --country-highlight: color-mix(in srgb, #eaf0c2 80%, var(--paper));
+  --country-surface: var(--surface);
+  font-family: var(--sans);
+}
+
+html:not([data-theme='dark']) .venue.country-weekend {
+  --ink: #22352b;
+  --muted: #435247;
+  --line: color-mix(in srgb, var(--ink) 28%, var(--paper));
+  --surface: color-mix(in srgb, var(--paper) 23%, #fbfcf7);
+  --utility: color-mix(in srgb, var(--paper) 84%, var(--focus) 16%);
+}
+
+html[data-theme='dark'] .venue.country-weekend {
+  --country-highlight: #394d3d;
+}
+
+.country-weekend .shell {
+  width: min(100% - clamp(32px, 8%, 140px), 1272px);
+}
+
+.country-weekend .header-layout { min-height: 77px; }
+.country-weekend .wordmark { font-size: clamp(22px, 2vw, 29px); }
+.country-weekend[data-font='modern'] .wordmark { font-weight: 700; letter-spacing: -.036em; }
+.country-weekend[data-font='modern'] .wordmark-house { font-style: normal; }
+.country-weekend .header-staff {
+  gap: 7px;
+  padding-inline: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.country-weekend .header-staff .desk-icon { width: 17px; height: 17px; }
+.country-weekend .main-nav .nav-booking,
+.country-weekend .mobile-booking {
+  border: 1px solid var(--country-rule);
+  border-radius: 100px;
+  color: var(--country-ink);
+  background: var(--country-highlight);
+}
+.country-weekend .main-nav .nav-booking:hover,
+.country-weekend .main-nav .nav-booking[aria-current],
+.country-weekend .mobile-booking:hover,
+.country-weekend .mobile-booking[aria-current] {
+  color: var(--on-action);
+  background: var(--action);
+  border-color: var(--action);
+}
+.country-weekend .site-footer { background: var(--country-paper); }
+.country-weekend .booking-submit { min-height: 48px; }
+.country-weekend :is(.mobile-booking, .mobile-staff) { display: none; }
+
+@media (max-width: 1120px) {
+  .country-weekend .header-layout { min-height: 64px; }
+  .country-weekend .site-header :is(.nav-booking, .header-staff) { display: none; }
+  .country-weekend .main-nav .mobile-staff { display: flex; }
+  .country-weekend .mobile-booking {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 450px) {
+  .country-weekend[data-font] .site-header .wordmark { font-size: clamp(16px, 4.6vw, 20px); }
+  .country-weekend .mobile-booking { padding-inline: 8px; font-size: 12px; }
+}
