@@ -1,0 +1,337 @@
+/* A three-stop walk. The original hero is the fallback without JS. */
+.house-walk {
+  position: relative;
+  isolation: isolate;
+  --walk-ease: cubic-bezier(0.2, 0.72, 0.18, 1);
+}
+.house-walk .house-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  min-height: calc(100svh - var(--walk-top, 76px));
+  overflow: clip;
+  isolation: isolate;
+  background: #202d21;
+  color: #fffbef;
+}
+.house-frame .walk-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 53%;
+  z-index: -2;
+  opacity: 0;
+  transform: scale(1.09);
+}
+.house-frame .walk-photo.is-view {
+  opacity: 1;
+  transform: scale(1);
+}
+.house-walk .house-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(12, 22, 14, 0.62), transparent 78%),
+    linear-gradient(
+      0deg,
+      rgba(8, 18, 12, 0.78),
+      rgba(12, 18, 10, 0.13) 58%,
+      transparent
+    );
+}
+.house-walk .house-frame > :is(.hero-content, header) {
+  min-height: 0;
+  padding-block: clamp(30px, 8svh, 100px) clamp(30px, 8svh, 96px);
+  margin-block: auto 0;
+}
+.house-walk .house-frame h1 {
+  font-size: clamp(55px, min(8vw, 13svh), 128px);
+  line-height: 0.97;
+  letter-spacing: -0.055em;
+  max-width: 15ch;
+  text-wrap: balance;
+  color: inherit;
+  margin: 0;
+}
+.home-hero.house-frame h1 {
+  font-weight: 400;
+}
+.house-frame h1 em {
+  font-weight: inherit;
+}
+.country-opening.house-frame h1 em {
+  font-style: normal;
+}
+.house-frame h1 + p {
+  color: #fffaf1;
+  font-size: clamp(16px, 1.38vw, 21px);
+  line-height: 1.5;
+  max-width: 39ch;
+  margin-top: clamp(14px, 2.3svh, 28px);
+}
+.house-frame .hero-actions {
+  margin-top: clamp(18px, 3.6svh, 36px);
+}
+.home-hero.house-frame .button {
+  border-radius: 100px;
+  padding-inline: 24px;
+  min-height: 52px;
+}
+.house-frame .button .forward-mark {
+  transition: transform 0.35s ease;
+}
+.house-frame .button:hover .forward-mark {
+  transform: translateX(4px);
+}
+.house-frame .hero-quiet-link {
+  text-decoration-thickness: 1px;
+  font-weight: 500;
+}
+.house-frame .walk-rail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #fff9ed59;
+  padding-block: clamp(15px, 2.8svh, 36px) clamp(20px, 4svh, 46px);
+  font: 550 13px/1.3 var(--sans, system-ui);
+  color: inherit;
+}
+.walk-progress,
+.walk-views {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.walk-progress {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+.walk-progress i {
+  width: clamp(80px, 12vw, 215px);
+  height: 2px;
+  background: #ffffff45;
+}
+.walk-progress i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 33.3333%;
+  background: #fff;
+  transform: translateX(calc(var(--step, 0) * 100%));
+}
+.walk-views .walk-caption {
+  margin-right: 10px;
+  font-size: 15px;
+}
+.walk-views button {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  width: clamp(68px, 6.2vw, 106px);
+  aspect-ratio: 1.52;
+  display: block;
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+  opacity: 0.72;
+}
+.walk-views button[aria-pressed="true"] {
+  outline: 1.5px solid #fff9ed;
+  outline-offset: 4px;
+  opacity: 1;
+}
+.walk-views button:focus-visible {
+  outline: 3px solid #ffda92;
+  outline-offset: 5px;
+}
+.house-frame .walk-views button img {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+.walk-views button:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.country-home > .house-walk + section {
+  margin-top: var(--chapter-gap);
+}
+@media (max-width: 740px) {
+  .house-walk .house-frame::before {
+    background: linear-gradient(
+      0deg,
+      rgba(10, 19, 12, 0.89),
+      rgba(14, 23, 16, 0.48) 55%,
+      rgba(10, 18, 13, 0.08)
+    );
+  }
+  .house-walk .house-frame h1 {
+    font-size: clamp(43px, 12.6vw, 76px);
+    max-width: 13ch;
+  }
+  .house-frame .hero-quiet-link,
+  .walk-views .walk-caption {
+    display: none;
+  }
+  .house-frame .walk-rail {
+    gap: 6px;
+    padding-block: 20px 26px;
+  }
+  .walk-progress,
+  .walk-views {
+    gap: 10px;
+  }
+  .walk-progress {
+    font-size: 12px;
+  }
+  .walk-progress i {
+    width: 13vw;
+  }
+  .walk-views button {
+    width: clamp(48px, 14vw, 74px);
+    aspect-ratio: 1.2;
+  }
+  .house-frame .walk-photo {
+    object-position: 61% center;
+  }
+}
+@media (max-height: 600px) {
+  .house-walk .house-frame {
+    min-height: calc(100svh - var(--walk-top, 48px));
+  }
+  .house-walk .house-frame > :is(.hero-content, header) {
+    padding-block: 15px;
+  }
+  .house-walk .house-frame h1 {
+    font-size: clamp(32px, min(9vw, 10svh), 56px);
+  }
+  .house-frame h1 + p {
+    margin-top: 8px;
+    font-size: 15px;
+    max-width: 48ch;
+  }
+  .house-frame .hero-actions,
+  .country-home .house-frame .hero-reservation {
+    margin-top: 12px;
+  }
+  .house-walk .house-frame .button {
+    min-height: 42px;
+    padding-block: 3px;
+    font-size: 14px;
+  }
+  .house-frame .walk-rail {
+    padding-block: 12px 14px;
+  }
+  .walk-views button {
+    width: 55px;
+    aspect-ratio: 1.45;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header:has(+ main .house-walk) {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: var(--paper);
+  }
+  .house-walk::after {
+    content: "";
+    display: block;
+    height: max(510px, 122svh);
+    pointer-events: none;
+  }
+  .house-walk .house-frame {
+    position: sticky;
+    top: var(--walk-top, 0px);
+  }
+  .house-frame .walk-photo {
+    transition:
+      opacity 0.86s ease,
+      transform 1.8s var(--walk-ease);
+  }
+  .house-frame .walk-photo[src*="house-exterior"] {
+    animation: walk-light 1.5s var(--walk-ease) both;
+  }
+  .house-frame .walk-rail {
+    position: relative;
+  }
+  .house-frame .walk-rail::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 1px;
+    background: #fff9ed;
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+  .walk-views button,
+  .walk-progress i::before {
+    transition:
+      opacity 0.35s,
+      transform 0.66s var(--walk-ease);
+  }
+  .house-frame > :is(header, .hero-content) {
+    animation: walk-enter 0.95s var(--walk-ease) both;
+  }
+  .house-frame .walk-rail {
+    animation: walk-enter 0.8s 0.15s var(--walk-ease) both;
+  }
+  @supports (animation-timeline: view()) {
+    :is(.country-chapter, .story-chapter) > img {
+      animation: walk-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    :is(.country-chapter, .story-chapter) > div,
+    .home-intro > *,
+    .visit-band-layout,
+    .country-invitation > *,
+    .country-visit > div {
+      animation: walk-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+@keyframes walk-enter {
+  from {
+    opacity: 0;
+    transform: translateY(23px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes walk-light {
+  from {
+    scale: 1.055;
+    filter: brightness(0.64);
+  }
+  to {
+    scale: 1;
+    filter: brightness(1);
+  }
+}
+@keyframes walk-unveil {
+  from {
+    clip-path: inset(8% 12% 8% 12% round 120px);
+    transform: translateY(28px);
+  }
+  to {
+    clip-path: inset(0 round 1px);
+    transform: none;
+  }
+}

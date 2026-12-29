@@ -27,7 +27,9 @@ const chapters = {
   terrace: { page: 'gatherings', label: 'Plan a gathering' },
 } as const;
 ---
-<div class="country-home">
+<link rel="stylesheet" href="/assets/house-tour.css" />
+<script is:inline defer src="/assets/house-tour.js"></script>
+<div class="country-home" data-static-preview={preview ? '' : undefined}>
   {sections.filter(section => !section.hidden).map(({ id, title, text, photo }) => {
     if (id === 'hero') return (
       <section class="country-opening" aria-labelledby="home-title" data-section={id}>

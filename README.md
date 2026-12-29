@@ -7,6 +7,8 @@ Sablefern House is a fictional country venue. This project carries the original 
 - [Staff sign-in](https://sablefern-migration.vercel.app/login/)
 - [Migration case study](https://sablefern-migration.vercel.app/migration/)
 
+The house tour retains the WordPress venue’s photographs and reservation links. Its controls work independently of scroll, and reduced motion disables pinning. The editor keeps the original static preview for precise content edits. Replacing the opening photograph with a different subject disables the default house sequence. The comparison page pairs updated screenshots of the two homepages. Benchmark results are historical and predate the design refresh.
+
 Use **Open demo dashboard** to create an isolated workspace. Make a reservation using an address ending in `.test` to see it in the desk and test inbox. The editor can save, preview, and publish a version within that workspace. The reviewer role can queue a shared publication.
 
 ## Local setup
