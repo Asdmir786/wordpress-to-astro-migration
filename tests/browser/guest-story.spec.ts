@@ -25,6 +25,24 @@ test('a stay at the house leads to a personalised reservation', async ({ page })
   await expect(page.locator('[data-scene-photo].active')).toHaveCount(0);
 });
 
+test('the house tour survives landscape rotation and rapid reverse scrolling', async ({page}) => {
+  await page.goto('/');
+  const views = page.locator('.walk-views button');
+  await expect(views).toHaveCount(4);
+  for (const [width, height] of [[390, 844], [844, 390], [568, 320], [320, 568]]) {
+    await page.setViewportSize({width, height});
+    const distance = await page.locator('.house-walk').evaluate(walk =>
+      walk.clientHeight - walk.firstElementChild!.clientHeight
+    );
+    expect(distance).toBeGreaterThan(0);
+    for (const index of [3, 1, 0]) {
+      await page.evaluate(top => window.scrollTo({top, behavior: 'instant'}), distance * index / 3);
+      await expect(views.nth(index)).toHaveAttribute('aria-pressed', 'true');
+      await expect(views.nth(index)).toBeInViewport({ratio: 0.98});
+    }
+  }
+});
+
 test('comparison follows the same routes across the three views', async ({ page }) => {
   await page.setViewportSize({width:320, height:568});
   await page.goto('/migration/');

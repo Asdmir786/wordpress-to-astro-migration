@@ -162,6 +162,16 @@
   .walk-views button svg {margin-bottom: 12px; width: 34px}
   .walk-views button small {display: none}
 }
+/* Leave room for the chapter controls on short landscape displays. */
+@media (max-height: 490px) {
+  .house-walk .house-frame > header {padding-block: 10px}
+  .house-walk .house-frame h1 {font-size: clamp(28px, 9svh, 42px); max-width: none}
+  .house-frame h1 em {display: inline}
+  .house-frame h1 + p {line-height: 1.35; margin-top: 6px; max-width: 58ch}
+  .country-home .house-frame .button.hero-reservation {margin-top: 8px}
+  .walk-views button svg {margin-bottom: 7px; height: 27px}
+  .walk-ridge {height: 48px}
+}
 @media (prefers-reduced-motion: no-preference) {
   .walk-trail {transition: stroke-dashoffset .85s var(--walk-ease)}
   .walk-views button svg,
@@ -175,21 +185,19 @@
   }
   .house-frame > header {animation: walk-enter .95s var(--walk-ease) both}
   .house-frame .walk-rail {animation: walk-enter .8s .15s var(--walk-ease) both}
-  @media (min-height: 490px) {
-    .site-header:has(+ main .house-walk) {
-      position: sticky;
-      top: 0;
-      z-index: 6;
-      background: var(--paper);
-    }
-    .house-walk::after {
-      content: "";
-      display: block;
-      height: max(660px, 172svh);
-      pointer-events: none;
-    }
-    .house-walk .house-frame {position: sticky; top: var(--walk-top, 0px)}
+  .site-header:has(+ main .house-walk) {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: var(--paper);
   }
+  .house-walk::after {
+    content: "";
+    display: block;
+    height: max(660px, 172svh);
+    pointer-events: none;
+  }
+  .house-walk .house-frame {position: sticky; top: var(--walk-top, 0px)}
   @supports (animation-timeline: view()) {
     :is(.country-chapter, .story-chapter) > img {
       animation: walk-unveil linear both;
