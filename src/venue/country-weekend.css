@@ -77,3 +77,10 @@ html[data-theme='dark'] .venue.country-weekend {
   .country-weekend[data-font] .site-header .wordmark { font-size: clamp(16px, 4.6vw, 20px); }
   .country-weekend .mobile-booking { padding-inline: 8px; font-size: 12px; }
 }
+
+@media (max-width: 365px) {
+  .country-weekend .site-header .header-layout { width: calc(100% - 16px); gap: 3px; }
+  .country-weekend .site-header .header-utility { gap: 0; }
+  .country-weekend .site-header .mobile-booking { white-space: nowrap; padding-inline: 6px; }
+  .country-weekend[data-font] .site-header .wordmark { font-size: 15px; }
+}

@@ -1,0 +1,128 @@
+.request-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  min-height: clamp(570px, calc(100svh - 78px), 940px);
+  background: var(--surface);
+}
+
+.house-request .request-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  border-radius: 0;
+  background: #21372b;
+  color: #fffef3;
+}
+
+.request-scene::before, .house-request .request-scene > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  z-index: -3;
+}
+
+.house-request .request-scene [data-scene-photo] { z-index: -2; opacity: 0; }
+.house-request .request-scene [data-scene-photo].active { opacity: 1; }
+.request-scene::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(0deg, #0c1c12f5, #0c1c128a 33%, transparent 78%);
+}
+
+.request-scene .scene-copy { padding: clamp(24px, 4vw, 80px); }
+.request-scene h1 {
+  font: 700 clamp(40px, 5.45vw, 100px)/1.08 var(--country-display);
+  letter-spacing: -.055em;
+}
+.scene-copy > p { margin-top: 12px; font-size: clamp(17px, 1.45vw, 22px); }
+.scene-copy .request-plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff69;
+  font-size: 14px;
+  font-weight: 650;
+}
+.request-plan > span { display: flex; align-items: center; gap: 6px; }
+.request-plan svg { color: #eaf0c2; }
+
+.house-request .reservation-card {
+  align-self: center;
+  width: min(100%, 720px);
+  margin-inline: auto;
+  padding: clamp(28px, 5svh, 64px) clamp(24px, 4.5vw, 72px);
+  border: none;
+}
+
+.house-request h2 {
+  font: 700 clamp(32px, 3.2vw, 48px)/1.1 var(--country-display);
+  letter-spacing: -.045em;
+}
+.house-request :is(input, select, button, [tabindex]) { scroll-margin-top: 110px; }
+.house-request :is(input, select) {
+  padding-inline: 14px;
+  border-color: color-mix(in srgb, var(--ink) 52%, var(--field));
+  border-radius: 9px;
+}
+.house-request :is(input, select):focus { border-color: var(--action); }
+.house-request [aria-invalid="true"] { border-color: var(--focus); }
+.house-request .booking-contact legend { font-size: 19px; letter-spacing: -.025em; }
+.house-request .booking-actions { gap: 10px; justify-content: center; text-align: center; }
+.house-request .booking-submit {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 100px;
+  font-size: 16px;
+}
+.house-request .booking-result {
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.house-request .booking-summary { margin-block: 30px; }
+.house-request .booking-reference { padding-block: 20px; }
+.request-follow-up > div {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr auto;
+  gap: 14px 5vw;
+  align-items: center;
+  padding-block: clamp(36px, 6vw, 88px);
+}
+.request-follow-up h2 { font-size: clamp(26px, 2.5vw, 38px); }
+.request-follow-up .text-link { justify-self: start; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .request-scene [data-scene-photo] { transition: opacity 480ms ease; }
+}
+
+@media (min-width: 821px) and (max-height: 790px) {
+  .house-request .reservation-card { padding-block: 22px; }
+  .house-request .reservation-card h2 { margin-bottom: 14px; font-size: 34px; }
+  .house-request .booking-fields { row-gap: 10px; }
+  .house-request :is(.booking-contact, .booking-actions) { margin-top: 14px; }
+  .house-request .booking-contact { padding-top: 8px; }
+}
+@media (max-width: 1000px) {
+  .house-request .reservation-card { padding-inline: 24px; }
+  .house-request :is(input, select) { padding-inline: 9px; }
+}
+@media (max-width: 820px) {
+  .request-spread { grid-template-columns: 100%; min-height: 0; }
+  .house-request .request-scene { min-height: clamp(210px, 35svh, 360px); }
+  .request-scene::before { background: linear-gradient(0deg, #0c1c12eb, #0c1c127d 53%, transparent); }
+  .request-scene h1 { font-size: clamp(36px, 10vw, 64px); }
+  .scene-copy > p { margin-top: 6px; }
+  .scene-copy .request-plan { gap: 4px 12px; margin-top: 12px; padding-top: 10px; font-size: 13px; }
+  .request-follow-up > div { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .house-request .reservation-card { padding: 26px 5vw; }
+  .house-request .booking-fields { grid-template-columns: 100%; }
+  .house-request .booking-submit { font-size: 15px; }
+}

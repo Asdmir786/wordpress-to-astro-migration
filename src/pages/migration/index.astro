@@ -24,19 +24,24 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
           <h1>From WordPress<br /><em>to Astro.</em></h1>
         </div>
         <div class="study-lede">
-          <p>Six pages, one booking desk and the same familiar addresses. Follow a reservation through the rebuilt site or try the new page editor.</p>
+          <p>What happens to a guest’s saved link when a venue leaves WordPress? Follow it from the front door to the booking desk.</p>
           <a href="#comparison-title" class="text-link">Compare the two versions <span aria-hidden="true">↓</span></a>
         </div>
       </section>
       <section class="study-comparison" aria-labelledby="comparison-title">
         <div class="shell">
           <div class="comparison-controls">
-            <h2 id="comparison-title">Slide between versions</h2>
+            <h2 id="comparison-title">A guest’s journey</h2>
             <fieldset>
               <legend class="sr-only">View to compare</legend>
               <label><input type="radio" name="surface" value="home" checked /><span>Homepage</span></label>
+              <label><input type="radio" name="surface" value="reservations" /><span>Reservation</span></label>
               <label><input type="radio" name="surface" value="desk" /><span>Staff dashboard</span></label>
             </fieldset>
+          </div>
+          <div class="comparison-narrative">
+            <p data-caption aria-live="polite">The same house now unfolds from afternoon tea to the next morning. Scroll through the stay or pick a time of day.</p>
+            <span>Drag to compare</span>
           </div>
           <div class="comparison" data-comparison>
             <img src="/migration/astro-home.jpg" alt="Migrated Astro homepage" width="1280" height="800" data-new />
@@ -52,7 +57,7 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
           </div>
           <div class="comparison-caption">
             <a href={baseline} data-original-link>Open WordPress version</a>
-            <p data-caption aria-live="polite">The house photographs and reservation links carry over.</p>
+            <button type="button" data-next>Next · Reservation <span aria-hidden="true">→</span></button>
             <a href="/" data-new-link>Open Astro version</a>
           </div>
         </div>
@@ -60,12 +65,12 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
       <section class="study-steps shell" aria-labelledby="walkthrough">
         <div>
           <h2 id="walkthrough">Try the migration</h2>
-          <p>This self-initiated project uses a fictional venue. Each visitor gets a private workspace and a test inbox.</p>
+          <p>All six public pages kept their paths. Try a booking for this fictional venue in your own private workspace, then find its receipt in the test inbox.</p>
         </div>
         <ol>
           <li>
             <h3>Follow an existing link</h3>
-            <p>The six public pages keep their original addresses. The new site generates the pages before guests visit, so browsing can continue independently of the reservations database.</p>
+            <p>Both rooms pages still use <code>/the-house/</code>. Astro builds the page ahead of time so guests can browse it even if the booking database is offline.</p>
             <div class="study-links">
               <a href={baseline + 'the-house/'}>Original rooms page</a>
               <a href="/the-house/">Migrated rooms page</a>
@@ -88,7 +93,8 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
       </section>
       {rows.length > 0 && (
         <section class="study-results shell" aria-labelledby="results-heading">
-          <h2 id="results-heading">Performance results</h2>
+          <h2 id="results-heading">Original migration results</h2>
+          <p>{results.method}</p>
           <table>
             <thead><tr><th scope="col">Measurement</th><th scope="col">WordPress</th><th scope="col">Astro</th></tr></thead>
             <tbody>
@@ -97,7 +103,6 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
               ))}
             </tbody>
           </table>
-          <p>{results.method}</p>
         </section>
       )}
     </main>
@@ -116,6 +121,13 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
   const newLink = document.querySelector<HTMLAnchorElement>('[data-new-link]')!;
   const caption = document.querySelector<HTMLElement>('[data-caption]')!;
   const oldHome = oldLink.href;
+  const next = document.querySelector<HTMLButtonElement>('[data-next]')!;
+  const choices = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="surface"]'));
+  const stops = [
+    {subject: 'homepage', path: '', caption: 'The same house now unfolds from afternoon tea to the next morning. Scroll through the stay or pick a time of day.'},
+    {subject: 'reservation form', path: 'reservations/', caption: 'A guest chooses a celebration for 24. The new form shows the table, date and group size together before they send the request.'},
+    {subject: 'staff dashboard', path: 'staff/', caption: 'Staff can follow a request into the inbox and open the new editor to update what the next guest sees.'},
+  ];
   function reveal() {
     const share = slider.valueAsNumber;
     comparison.style.setProperty('--share', share + '%');
@@ -123,36 +135,48 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
     slider.setAttribute('aria-valuetext', share + '% WordPress, ' + (100 - share) + '% Astro');
   }
   function changeSurface() {
-    const selected = document.querySelector<HTMLInputElement>('input[name="surface"]:checked')!.value;
-    const desk = selected === 'desk';
-    const subject = desk ? 'staff dashboard' : 'homepage';
+    const index = choices.findIndex(choice => choice.checked);
+    const selected = choices[index].value;
+    const {subject, path, caption: description} = stops[index];
     original.src = '/migration/wordpress-' + selected + '.jpg';
     original.alt = 'Original WordPress-backed ' + subject;
     migrated.src = '/migration/astro-' + selected + '.jpg';
     migrated.alt = 'Migrated Astro ' + subject;
-    oldLink.href = desk ? oldHome + 'staff/' : oldHome;
-    newLink.href = desk ? '/staff/' : '/';
-    caption.textContent = desk
-      ? 'Staff can now open the site editor alongside reservations and the inbox.'
-      : 'The house photographs and reservation links carry over.';
+    oldLink.href = oldHome + path;
+    newLink.href = '/' + path;
+    caption.textContent = description;
+    next.textContent = ['Next · Reservation →','Next · Staff dashboard →','↺ Back to homepage'][index];
   }
+  next.addEventListener('click', () => {
+    const index = choices.findIndex(choice => choice.checked);
+    choices[(index + 1) % choices.length].click();
+    document.querySelector('.comparison-controls')?.scrollIntoView({block:'start',behavior:motion.matches ? 'smooth' : 'instant'});
+  });
   slider.addEventListener('input', reveal);
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  // Demonstrate the handle once. A drag or keyboard input takes priority.
+  // Reveal both sides before settling back at the visitor's chosen split.
   let frame = 0;
-  const demo = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting) || !motion.matches) return;
-    demo.disconnect();
+  function showBoth() {
+    if (!motion.matches || document.activeElement === slider) return;
+    const resting = slider.valueAsNumber;
     const start = performance.now();
+    const ease = (value: number) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, value)))) / 2;
     const sweep = (time: number) => {
-      const elapsed = Math.max(0, Math.min(1, (time-start) / 1800));
-      const share = 50 + 33 * Math.sin(2*Math.PI*elapsed) * Math.sin(Math.PI*elapsed);
+      const elapsed = time - start;
+      const share = resting + (100 - resting) * ease(elapsed / 600)
+        - 100 * ease((elapsed - 1050) / 1150) + resting * ease((elapsed - 3100) / 700);
       comparison.style.setProperty('--share', share+'%');
-      if (elapsed < 1) frame = requestAnimationFrame(sweep);
+      comparison.dataset.edge = share < 20 ? 'left' : share > 80 ? 'right' : '';
+      if (elapsed < 3800) frame = requestAnimationFrame(sweep);
       else reveal();
     };
     frame = requestAnimationFrame(sweep);
-  }, {threshold:0.32});
+  }
+  const demo = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.intersectionRatio >= .55)) return;
+    demo.disconnect();
+    showBoth();
+  }, {threshold:0.55});
   demo.observe(comparison);
   function stopDemo() {
     demo.disconnect();
@@ -165,6 +189,7 @@ const rows: {metric: string; before: string; after: string}[] = results.rows;
     choice.addEventListener('change', () => {
       stopDemo();
       changeSurface();
+      showBoth();
       if (motion.matches) comparison.animate([{opacity:.6,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:410,easing:'ease-out'});
     });
   }

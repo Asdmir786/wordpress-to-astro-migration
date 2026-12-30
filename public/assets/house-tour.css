@@ -1,4 +1,4 @@
-/* A three-stop walk. The original hero is the fallback without JS. */
+/* The static venue cover stays usable without JavaScript or motion. */
 .house-walk {
   position: relative;
   isolation: isolate;
@@ -36,257 +36,159 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(12, 22, 14, 0.62), transparent 78%),
+    linear-gradient(90deg, rgba(12, 22, 14, 0.64), transparent 78%),
     linear-gradient(
       0deg,
-      rgba(8, 18, 12, 0.78),
-      rgba(12, 18, 10, 0.13) 58%,
+      rgba(8, 18, 12, 0.94),
+      rgba(12, 18, 10, 0.18) 58%,
       transparent
     );
 }
-.house-walk .house-frame > :is(.hero-content, header) {
-  min-height: 0;
-  padding-block: clamp(30px, 8svh, 100px) clamp(30px, 8svh, 96px);
-  margin-block: auto 0;
+
+.house-walk .house-frame > header {
+  margin-block: auto;
+  padding-block: clamp(35px, 9svh, 110px) 25px;
 }
 .house-walk .house-frame h1 {
-  font-size: clamp(55px, min(8vw, 13svh), 128px);
-  line-height: 0.97;
-  letter-spacing: -0.055em;
-  max-width: 15ch;
-  text-wrap: balance;
+  font-size: clamp(60px, min(8.4vw, 12.6svh), 150px);
+  line-height: 0.98;
+  letter-spacing: -.048em;
+  max-width: 14ch;
+  overflow-wrap: anywhere;
   color: inherit;
   margin: 0;
 }
-.home-hero.house-frame h1 {
-  font-weight: 400;
-}
 .house-frame h1 em {
-  font-weight: inherit;
-}
-.country-opening.house-frame h1 em {
-  font-style: normal;
+  display: block;
+  color: #f6efc6;
+  font: italic 400 1.16em/.94 Georgia, "Times New Roman", serif;
+  letter-spacing: -.042em;
 }
 .house-frame h1 + p {
-  color: #fffaf1;
-  font-size: clamp(16px, 1.38vw, 21px);
-  line-height: 1.5;
+  font-size: clamp(16px, 1.34vw, 20px);
   max-width: 39ch;
-  margin-top: clamp(14px, 2.3svh, 28px);
-}
-.house-frame .hero-actions {
-  margin-top: clamp(18px, 3.6svh, 36px);
-}
-.home-hero.house-frame .button {
-  border-radius: 100px;
-  padding-inline: 24px;
-  min-height: 52px;
-}
-.house-frame .button .forward-mark {
-  transition: transform 0.35s ease;
-}
-.house-frame .button:hover .forward-mark {
-  transform: translateX(4px);
-}
-.house-frame .hero-quiet-link {
-  text-decoration-thickness: 1px;
-  font-weight: 500;
+  margin-top: clamp(14px, 2.6svh, 32px);
+  text-wrap: pretty;
 }
 .house-frame .walk-rail {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  border-top: 1px solid #fff9ed59;
-  padding-block: clamp(15px, 2.8svh, 36px) clamp(20px, 4svh, 46px);
-  font: 550 13px/1.3 var(--sans, system-ui);
-  color: inherit;
+  --gilt: #fbe7a4;
+  position: relative;
+  padding-bottom: clamp(20px, 4.2svh, 52px);
 }
-.walk-progress,
 .walk-views {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.walk-progress {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
+.walk-ridge {
+  position: absolute;
+  top: -4px;
+  width: 100%;
+  height: 60px;
+  pointer-events: none;
 }
-.walk-progress i {
-  width: clamp(80px, 12vw, 215px);
-  height: 2px;
-  background: #ffffff45;
-}
-.walk-progress i::before {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 33.3333%;
-  background: #fff;
-  transform: translateX(calc(var(--step, 0) * 100%));
-}
-.walk-views .walk-caption {
-  margin-right: 10px;
-  font-size: 15px;
+.walk-ridge path {vector-effect: non-scaling-stroke}
+.walk-trail {
+  stroke: var(--gilt);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--stop));
 }
 .walk-views button {
   appearance: none;
-  margin: 0;
   border: 0;
-  border-radius: 3px;
   background: none;
-  width: clamp(68px, 6.2vw, 106px);
-  aspect-ratio: 1.52;
-  display: block;
-  padding: 0;
-  position: relative;
+  font: 600 clamp(15px, 1.22vw, 20px)/1.45 var(--country-display);
+  margin: 0;
+  padding: 0 0 5px;
   cursor: pointer;
-  opacity: 0.72;
+  color: #fffcf1;
+  text-shadow: 0 1px 4px #122016;
+  position: relative;
 }
-.walk-views button[aria-pressed="true"] {
-  outline: 1.5px solid #fff9ed;
-  outline-offset: 4px;
-  opacity: 1;
-}
-.walk-views button:focus-visible {
-  outline: 3px solid #ffda92;
-  outline-offset: 5px;
-}
-.house-frame .walk-views button img {
+.walk-views button svg {
   display: block;
-  position: static;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-  pointer-events: none;
+  width: 44px;
+  height: 34px;
+  margin: 0 auto 19px;
+  opacity: .82;
 }
-.walk-views button:hover {
+.walk-views button small {
+  display: inline-block;
+  font: 400 italic 1em/1.25 Georgia, serif;
+  margin-left: .35em;
+}
+.walk-views button[aria-pressed="true"],
+.walk-views button:hover {color: var(--gilt)}
+.walk-views button[aria-pressed="true"] svg {
   opacity: 1;
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.18);
 }
-.country-home > .house-walk + section {
-  margin-top: var(--chapter-gap);
+.walk-views button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 37px;
+  width: 8px;
+  height: 8px;
+  background: var(--gilt);
+  transform: translate(-50%,-50%) scale(0);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffdf912b;
 }
+.walk-views button[aria-pressed="true"]::before {transform:translate(-50%,-50%)}
+.walk-views button:focus-visible {outline: 2px solid var(--gilt); outline-offset: 2px}
+.country-home > .house-walk + section {margin-top: var(--chapter-gap)}
 @media (max-width: 740px) {
   .house-walk .house-frame::before {
-    background: linear-gradient(
-      0deg,
-      rgba(10, 19, 12, 0.89),
-      rgba(14, 23, 16, 0.48) 55%,
-      rgba(10, 18, 13, 0.08)
-    );
+    background: linear-gradient(0deg, #09130df5, #0e171079 65%, #0a120d19);
   }
-  .house-walk .house-frame h1 {
-    font-size: clamp(43px, 12.6vw, 76px);
-    max-width: 13ch;
+  .house-walk .house-frame > header {
+    margin-block: auto 0;
+    padding-block: 42px clamp(38px, 8svh, 74px);
   }
-  .house-frame .hero-quiet-link,
-  .walk-views .walk-caption {
-    display: none;
-  }
-  .house-frame .walk-rail {
-    gap: 6px;
-    padding-block: 20px 26px;
-  }
-  .walk-progress,
-  .walk-views {
-    gap: 10px;
-  }
-  .walk-progress {
-    font-size: 12px;
-  }
-  .walk-progress i {
-    width: 13vw;
-  }
-  .walk-views button {
-    width: clamp(48px, 14vw, 74px);
-    aspect-ratio: 1.2;
-  }
-  .house-frame .walk-photo {
-    object-position: 61% center;
-  }
+  .house-walk .house-frame h1 {font-size: clamp(46px, min(15vw, 10svh), 82px)}
+  .house-frame .walk-photo {object-position: 61% center}
+  .house-frame[data-scene="3"] .walk-photo {object-position: 48% center}
+  .walk-views button {font-size: 14px}
+  .walk-views button small {display: block; margin: 2px 0 0}
+  .walk-views button svg {width: 36px; margin-bottom: 15px}
 }
-@media (max-height: 600px) {
-  .house-walk .house-frame {
-    min-height: calc(100svh - var(--walk-top, 48px));
-  }
-  .house-walk .house-frame > :is(.hero-content, header) {
-    padding-block: 15px;
-  }
-  .house-walk .house-frame h1 {
-    font-size: clamp(32px, min(9vw, 10svh), 56px);
-  }
-  .house-frame h1 + p {
-    margin-top: 8px;
-    font-size: 15px;
-    max-width: 48ch;
-  }
-  .house-frame .hero-actions,
-  .country-home .house-frame .hero-reservation {
-    margin-top: 12px;
-  }
-  .house-walk .house-frame .button {
-    min-height: 42px;
-    padding-block: 3px;
-    font-size: 14px;
-  }
-  .house-frame .walk-rail {
-    padding-block: 12px 14px;
-  }
-  .walk-views button {
-    width: 55px;
-    aspect-ratio: 1.45;
-  }
+@media (max-height: 645px) {
+  .house-walk .house-frame > header {padding-block: 18px 26px}
+  .house-walk .house-frame h1 {font-size: clamp(32px, min(10.8vw, 9.8svh), 60px)}
+  .house-frame h1 + p {margin-top: 10px; font-size: 15px; max-width: 46ch}
+  .country-home .house-frame .button.hero-reservation {min-height: 42px; padding-block: 4px; font-size: 14px; margin-top: 14px}
+  .house-frame .walk-rail {padding-bottom: 10px}
+  .walk-views button svg {margin-bottom: 12px; width: 34px}
+  .walk-views button small {display: none}
 }
 @media (prefers-reduced-motion: no-preference) {
-  .site-header:has(+ main .house-walk) {
-    position: sticky;
-    top: 0;
-    z-index: 6;
-    background: var(--paper);
-  }
-  .house-walk::after {
-    content: "";
-    display: block;
-    height: max(510px, 122svh);
-    pointer-events: none;
-  }
-  .house-walk .house-frame {
-    position: sticky;
-    top: var(--walk-top, 0px);
-  }
+  .walk-trail {transition: stroke-dashoffset .85s var(--walk-ease)}
+  .walk-views button svg,
+  .walk-views button::before {transition: transform .6s var(--walk-ease), opacity .4s}
+  .walk-views button:hover svg {transform:translateY(-5px)}
   .house-frame .walk-photo {
-    transition:
-      opacity 0.86s ease,
-      transform 1.8s var(--walk-ease);
+    transition: opacity .78s ease, transform 2.1s var(--walk-ease);
   }
   .house-frame .walk-photo[src*="house-exterior"] {
     animation: walk-light 1.5s var(--walk-ease) both;
   }
-  .house-frame .walk-rail {
-    position: relative;
-  }
-  .house-frame .walk-rail::before {
-    content: "";
-    position: absolute;
-    inset: -1px 0 auto;
-    height: 1px;
-    background: #fff9ed;
-    transform-origin: left;
-    transform: scaleX(var(--progress, 0));
-  }
-  .walk-views button,
-  .walk-progress i::before {
-    transition:
-      opacity 0.35s,
-      transform 0.66s var(--walk-ease);
-  }
-  .house-frame > :is(header, .hero-content) {
-    animation: walk-enter 0.95s var(--walk-ease) both;
-  }
-  .house-frame .walk-rail {
-    animation: walk-enter 0.8s 0.15s var(--walk-ease) both;
+  .house-frame > header {animation: walk-enter .95s var(--walk-ease) both}
+  .house-frame .walk-rail {animation: walk-enter .8s .15s var(--walk-ease) both}
+  @media (min-height: 490px) {
+    .site-header:has(+ main .house-walk) {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      background: var(--paper);
+    }
+    .house-walk::after {
+      content: "";
+      display: block;
+      height: max(660px, 172svh);
+      pointer-events: none;
+    }
+    .house-walk .house-frame {position: sticky; top: var(--walk-top, 0px)}
   }
   @supports (animation-timeline: view()) {
     :is(.country-chapter, .story-chapter) > img {
