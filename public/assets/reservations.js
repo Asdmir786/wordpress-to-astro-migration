@@ -11,7 +11,14 @@
   let invalidField;
   let attempt;
 
-  date.min = new Date().toISOString().slice(0, 10);
+  // The WordPress venue runs on UTC. Refresh when returning to a tab overnight.
+  function setEarliestDate() {
+    date.min = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  }
+  setEarliestDate();
+  date.addEventListener('focus', setEarliestDate);
+  window.addEventListener('pageshow', setEarliestDate);
+  document.addEventListener('visibilitychange', setEarliestDate);
   const occasion = new URLSearchParams(window.location.search).get('occasion');
   if (!gathering.value && Array.from(gathering.options).some(option => !option.disabled && option.value === occasion)) {
     gathering.value = occasion;
@@ -28,6 +35,8 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
+    setEarliestDate();
+    if (!date.reportValidity()) return;
     const details = Object.fromEntries(new FormData(form));
     details.guestCount = Number(details.guestCount);
     const gatheringLabel = gathering.selectedOptions[0].textContent;

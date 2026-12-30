@@ -21,8 +21,8 @@ function validate(input: Record<string, unknown>) {
   if (typeof count !== 'number' || ![12, 24, 48].includes(count)) validationError('guestCount', 'Choose a group size.');
   if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
       !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date ||
-      date < new Date().toISOString().slice(0, 10)) {
-    validationError('date', 'Choose a valid date from today onward.');
+      date <= new Date().toISOString().slice(0, 10)) {
+    validationError('date', 'Choose a valid date from tomorrow onward (UTC).');
   }
   if (!/^[^\p{Cc}<>]{2,90}$/u.test(guestName) || !/\p{L}/u.test(guestName)) {
     validationError('guestName', 'Enter a name for the reservation.');
